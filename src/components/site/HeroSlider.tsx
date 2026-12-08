@@ -85,22 +85,15 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
       {/* Content */}
       <div className="container-x relative flex h-full flex-col justify-center pb-32 pt-10">
-        <div key={index} className="max-w-3xl">
-          <span
-            className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md"
-            style={{ animationDelay: "0.1s" }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: slide.eyebrowColor ?? "#f3b7c0" }} />
-            {slide.eyebrow}
-          </span>
+        <div key={index} className="max-w-2xl">
           <h1
-            className="animate-fade-up mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-7xl"
-            style={{ animationDelay: "0.25s" }}
+            className="animate-fade-up line-clamp-2 font-display text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-6xl"
+            style={{ animationDelay: "0.15s" }}
           >
             {slide.title}
           </h1>
           {slide.text && (
-            <p className="animate-fade-up mt-6 line-clamp-3 max-w-2xl text-lg leading-relaxed text-white/75 md:text-xl" style={{ animationDelay: "0.4s" }}>
+            <p className="animate-fade-up mt-5 line-clamp-2 max-w-xl text-base leading-relaxed text-white/75 md:text-lg" style={{ animationDelay: "0.3s" }}>
               {slide.text}
             </p>
           )}
@@ -109,7 +102,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               <Clock size={15} /> {slide.meta}
             </p>
           )}
-          <div className="animate-fade-up mt-9 flex flex-wrap gap-3" style={{ animationDelay: "0.55s" }}>
+          <div className="animate-fade-up mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.55s" }}>
             <Link href={slide.href} className="btn group bg-white px-7 py-3.5 text-ink shadow-lift hover:bg-white/90">
               {slide.cta} <ArrowRight size={17} className="transition group-hover:translate-x-1" />
             </Link>
