@@ -15,7 +15,7 @@ export function ContinueReading() {
   return (
     <section className="container-x pt-12">
       <div className="mb-5 flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-soft text-brand">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink/[0.04] text-ink/60">
           <BookOpen size={17} />
         </span>
         <div>
@@ -28,28 +28,28 @@ export function ContinueReading() {
           <div key={s.slug} className="group relative">
             <Link
               href={`/post/${s.slug}`}
-              className="flex items-center gap-4 rounded-2xl bg-white p-3 pr-10 shadow-card ring-1 ring-ink/[0.04] transition hover:-translate-y-0.5 hover:shadow-lift"
+              className="flex items-center gap-4 rounded-2xl bg-white p-3 pr-10 ring-1 ring-ink/[0.08] transition-shadow hover:shadow-card"
             >
               <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-ink/5">
                 {s.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={s.cover} alt="" className="h-full w-full object-cover" />
                 ) : (
-                  <div className="h-full w-full" style={{ background: s.color ?? "#8a1c2c" }} />
+                  <div className="h-full w-full bg-[#ecebe7]" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
                 {s.department && (
-                  <span className="text-[0.7rem] font-semibold uppercase tracking-wider" style={{ color: s.color ?? undefined }}>
+                  <span className="text-xs font-medium text-ink/50">
                     {s.department}
                   </span>
                 )}
                 <p className="line-clamp-1 font-display text-sm font-semibold">{s.title}</p>
                 <div className="mt-2 flex items-center gap-2">
                   <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/[0.07]">
-                    <span className="block h-full rounded-full" style={{ width: `${s.percent}%`, background: s.color ?? "#8a1c2c" }} />
+                    <span className="block h-full rounded-full bg-brand" style={{ width: `${s.percent}%` }} />
                   </span>
-                  <span className="text-[0.7rem] font-semibold text-ink/50">{s.percent}%</span>
+                  <span className="text-xs font-medium tabular-nums text-ink/50">{s.percent}%</span>
                 </div>
               </div>
             </Link>

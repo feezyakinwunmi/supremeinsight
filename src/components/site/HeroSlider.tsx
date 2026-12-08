@@ -81,7 +81,6 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       {/* Overlays */}
       <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/60 to-ink/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/30" />
-      <span className="pointer-events-none absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-brand/30 blur-[120px]" />
 
       {/* Content */}
       <div className="container-x relative flex h-full flex-col justify-center pb-32 pt-10">

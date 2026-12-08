@@ -46,17 +46,15 @@ export default async function SectionPage({
     <div className="container-x space-y-12 py-8 md:py-10">
       {/* Banner */}
       <header
-        className="relative overflow-hidden rounded-[2rem] px-6 py-12 text-white md:px-12 md:py-16"
-        style={{ background: `radial-gradient(130% 140% at 0% 0%, ${dept.color}, #111114 80%)` }}
+        className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-white md:px-12 md:py-16"
       >
-        <span className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
         <div className="relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div>
-            <span className="pill bg-white/15 text-white/90">Topic</span>
+            <span className="text-sm font-medium text-white/60">Topic</span>
             <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-6xl">{dept.name}</h1>
             {dept.description && <p className="mt-4 max-w-xl text-lg text-white/70">{dept.description}</p>}
           </div>
-          <div className="rounded-2xl bg-white/[0.07] p-5 backdrop-blur">
+          <div className="rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10">
             <p className="mb-3 font-display text-sm font-semibold">Get {dept.name} stories by email</p>
             <NewsletterSignup
               departments={departments.map((d) => ({ id: d.id, name: d.name, color: d.color }))}

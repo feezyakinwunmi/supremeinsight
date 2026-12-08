@@ -61,7 +61,7 @@ export default async function UnsubscribePage({
 
   return (
     <div className="container-x py-20">
-      <div className="mx-auto max-w-md rounded-3xl bg-white p-8 text-center shadow-card ring-1 ring-ink/[0.04]">{body}</div>
+      <div className="mx-auto max-w-md rounded-3xl bg-white p-8 text-center ring-1 ring-ink/[0.08]">{body}</div>
     </div>
   );
 }

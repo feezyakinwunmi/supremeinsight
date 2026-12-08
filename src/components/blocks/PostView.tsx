@@ -34,12 +34,13 @@ export function PostView({
   footer?: React.ReactNode;
 }) {
   const t = TEMPLATES[post.template];
-  const accent = department?.color ?? "#7a1f2b";
+  // One accent across every article, so sections do not each bring their own colour
+  const accent = "#8a1c2c";
   const title = post.title.trim() || "Untitled post";
 
   const meta = (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-sm opacity-80">
-      {authorName && <span className="font-semibold">By {authorName}</span>}
+      {authorName && <span className="font-medium">By {authorName}</span>}
       {post.published_at && <span>{formatDate(post.published_at)}</span>}
       <span className="inline-flex items-center gap-1">
         <Clock size={14} /> {post.reading_minutes} min read
@@ -48,12 +49,7 @@ export function PostView({
   );
 
   const badge = department && (
-    <span
-      className="inline-block rounded-full px-3 py-1 font-sans text-xs font-bold uppercase tracking-wider text-white"
-      style={{ background: accent }}
-    >
-      {department.name}
-    </span>
+    <span className={`font-sans text-sm font-medium ${t.header === "cover" ? "text-white/75" : "text-brand"}`}>{department.name}</span>
   );
 
   const body = (
@@ -62,7 +58,7 @@ export function PostView({
       {post.tags.length > 0 && (
         <div className="mx-auto mt-12 flex max-w-[44rem] flex-wrap gap-2 border-t border-ink/10 pt-6">
           {post.tags.map((tag) => (
-            <span key={tag} className="rounded-full bg-ink/5 px-3 py-1 font-sans text-xs font-semibold text-ink/70">
+            <span key={tag} className="rounded-full bg-ink/[0.04] px-3 py-1 font-sans text-xs font-medium text-ink/60">
               #{tag}
             </span>
           ))}
@@ -82,7 +78,7 @@ export function PostView({
           )}
           <div className="relative mx-auto flex min-h-[26rem] max-w-4xl flex-col justify-end gap-4 px-5 pb-10 pt-24">
             {badge}
-            <h1 className="font-sans text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">{title}</h1>
+            <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">{title}</h1>
             {post.excerpt && <p className="max-w-2xl text-lg text-white/85 md:text-xl">{post.excerpt}</p>}
             {meta}
           </div>
@@ -105,7 +101,7 @@ export function PostView({
           <div className={`mt-6 ${t.header === "centered" ? "flex justify-center" : ""}`}>{meta}</div>
           {post.cover_image && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={post.cover_image} alt="" className="mt-8 w-full rounded-xl" />
+            <img src={post.cover_image} alt="" className="mt-8 w-full rounded-2xl" />
           )}
         </header>
       )}

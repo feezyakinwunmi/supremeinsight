@@ -7,10 +7,10 @@ import { Check } from "lucide-react";
 import { Inline } from "./Inline";
 
 const CALLOUT_TONES: Record<string, string> = {
-  info: "bg-sky-50 border-sky-400 text-sky-950",
-  warning: "bg-amber-50 border-amber-400 text-amber-950",
-  success: "bg-emerald-50 border-emerald-500 text-emerald-950",
-  highlight: "bg-[color:var(--accent)]/10 border-[color:var(--accent)] text-ink",
+  info: "bg-[#f4f4f2] border-ink/10 text-ink",
+  warning: "bg-[#faf6ee] border-[#e8dcc4] text-[#4a3b1f]",
+  success: "bg-[#f1f5f2] border-[#d3e0d6] text-[#21372a]",
+  highlight: "bg-brand-soft/60 border-brand/20 text-ink",
 };
 
 const IMAGE_WIDTH: Record<string, string> = {
@@ -23,20 +23,20 @@ function Marker({ style, index, icon }: { style: string; index: number; icon?: s
   switch (style) {
     case "number":
       return (
-        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[color:var(--accent)] text-sm font-bold text-white">
+        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] text-sm font-semibold tabular-nums text-ink/70">
           {index + 1}
         </span>
       );
     case "check":
       return (
-        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[color:var(--accent)]/15 text-[color:var(--accent)]">
-          <Check size={14} strokeWidth={3} />
+        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] text-ink/70">
+          <Check size={14} strokeWidth={2.25} />
         </span>
       );
     case "dash":
       return <span className="mt-[0.7em] h-0.5 w-4 shrink-0 bg-[color:var(--accent)]" />;
     case "icon":
-      return <Icon name={icon} size={22} className="mt-0.5 shrink-0 text-[color:var(--accent)]" />;
+      return <Icon name={icon} size={20} className="mt-0.5 shrink-0 text-ink/50" />;
     default:
       return <span className="mt-[0.65em] h-2 w-2 shrink-0 rounded-full bg-[color:var(--accent)]" />;
   }
@@ -74,7 +74,7 @@ function BlockView({ block, template }: { block: Block; template: TemplateKey })
       return (
         <figure className={IMAGE_WIDTH[block.width]}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={block.url} alt={block.alt || ""} loading="lazy" className="w-full rounded-lg" />
+          <img src={block.url} alt={block.alt || ""} loading="lazy" className="w-full overflow-hidden rounded-2xl" />
           {block.caption && <figcaption className={t.caption}>{block.caption}</figcaption>}
         </figure>
       );
@@ -89,7 +89,7 @@ function BlockView({ block, template }: { block: Block; template: TemplateKey })
           <div className={cn("grid gap-4", block.columns === 2 && "sm:grid-cols-2")}>
             {items.map((item) => (
               <div key={item.id} className={t.card}>
-                <Icon name={item.icon || block.icon} size={26} className="mb-3 text-[color:var(--accent)]" />
+                <Icon name={item.icon || block.icon} size={20} className="mb-3 text-ink/50" />
                 {item.title && <h4 className="mb-1 font-bold text-ink">{item.title}</h4>}
                 <p className="text-[0.95rem] leading-relaxed text-ink/75">
                   <Inline text={item.text} />
@@ -131,7 +131,7 @@ function BlockView({ block, template }: { block: Block; template: TemplateKey })
       return (
         <aside className={cn(t.callout, "border", CALLOUT_TONES[block.tone] ?? CALLOUT_TONES.info)}>
           <div className="flex gap-4">
-            <Icon name={block.icon} size={24} className="mt-0.5 shrink-0" />
+            <Icon name={block.icon} size={20} className="mt-0.5 shrink-0 opacity-60" />
             <div>
               {block.title && <p className="mb-1 font-bold">{block.title}</p>}
               <p className="whitespace-pre-line leading-relaxed">
@@ -156,7 +156,7 @@ function BlockView({ block, template }: { block: Block; template: TemplateKey })
       return (
         <figure>
           {embed.kind === "video" ? (
-            <div className="aspect-video overflow-hidden rounded-lg bg-black">
+            <div className="aspect-video overflow-hidden rounded-2xl bg-black">
               <iframe
                 src={embed.src}
                 title={block.caption || "Video"}
@@ -167,7 +167,7 @@ function BlockView({ block, template }: { block: Block; template: TemplateKey })
               />
             </div>
           ) : (
-            <iframe src={embed.src} title={block.caption || "Audio"} className="w-full rounded-xl" height={block.url.includes("episode") ? 232 : 352} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
+            <iframe src={embed.src} title={block.caption || "Audio"} className="w-full rounded-2xl" height={block.url.includes("episode") ? 232 : 352} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
           )}
           {block.caption && <figcaption className={t.caption}>{block.caption}</figcaption>}
         </figure>
@@ -197,7 +197,7 @@ function BlockView({ block, template }: { block: Block; template: TemplateKey })
           <a
             href={block.url}
             data-track
-            className="inline-block rounded-full bg-[color:var(--accent)] px-7 py-3 font-sans text-sm font-bold text-white transition hover:opacity-90"
+            className="inline-block rounded-full bg-ink px-7 py-3 font-sans text-sm font-semibold text-white transition-colors hover:bg-ink/85"
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             {block.label}

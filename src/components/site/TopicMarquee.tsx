@@ -17,11 +17,9 @@ export function TopicMarquee({ departments }: { departments: Department[] }) {
             href={`/?topic=${d.slug}#stories`}
             aria-hidden={i >= departments.length}
             tabIndex={i >= departments.length ? -1 : undefined}
-            className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-ink/[0.08] bg-paper py-1.5 pl-1.5 pr-4 text-sm font-medium text-ink/75 transition hover:border-ink hover:bg-ink hover:text-white"
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-ink/[0.08] bg-white py-2 pl-3 pr-4 text-sm font-medium text-ink/70 transition-colors hover:border-ink/25 hover:text-ink"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full text-white" style={{ background: d.color }}>
-              <DeptIcon slug={d.slug} size={15} />
-            </span>
+            <DeptIcon slug={d.slug} size={16} className="text-ink/45" />
             {d.name}
           </Link>
         ))}

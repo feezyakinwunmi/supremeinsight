@@ -32,9 +32,9 @@ export default async function AboutPage() {
           <img src="/images/church.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/20" />
           <div className="relative max-w-2xl px-6 py-16 md:px-12 md:py-24">
-            <span className="pill bg-white/10 text-white/85 backdrop-blur">About SupremeInsight</span>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl">
-              A credible voice for the <span className="text-[#f3b7c0]">Christian marketplace</span>
+            <span className="text-sm font-medium text-white/60">About SupremeInsight</span>
+            <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-6xl">
+              A credible voice for the Christian marketplace
             </h1>
             <p className="mt-5 text-lg text-white/70">
               We explore the issues, developments and opportunities shaping the Christian marketplace, from the pulpit to the boardroom
@@ -48,18 +48,18 @@ export default async function AboutPage() {
       <section className="container-x grid items-center gap-12 lg:grid-cols-2">
         <div className="grid grid-cols-2 gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/bible.jpg" alt="An open Bible" className="aspect-[3/4] w-full rounded-3xl object-cover shadow-lift" />
+          <img src="/images/bible.jpg" alt="An open Bible" className="aspect-[3/4] w-full rounded-2xl object-cover" />
           <div className="space-y-4 pt-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/team.jpg" alt="A team working together" className="aspect-square w-full rounded-3xl object-cover shadow-lift" />
-            <div className="rounded-3xl bg-brand p-5 text-white">
-              <p className="font-display text-4xl font-bold">{departments.length || 10}</p>
+            <img src="/images/team.jpg" alt="A team working together" className="aspect-square w-full rounded-2xl object-cover" />
+            <div className="rounded-2xl bg-ink p-5 text-white">
+              <p className="font-display text-4xl font-semibold tabular-nums">{departments.length || 10}</p>
               <p className="text-sm text-white/80">departments covering the whole marketplace</p>
             </div>
           </div>
         </div>
         <div>
-          <span className="pill bg-brand-soft text-brand">Our story</span>
+          <span className="text-sm font-medium text-brand">Our story</span>
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl">Where faith meets everyday work</h2>
           <p className="mt-5 text-lg leading-relaxed text-ink/65">
             SupremeInsight is an independent publication for believers who lead, build, teach, create and serve. We publish articles,
@@ -67,8 +67,8 @@ export default async function AboutPage() {
           </p>
           <div className="mt-8 grid grid-cols-2 gap-3">
             {formats.map((f) => (
-              <div key={f.label} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-card ring-1 ring-ink/[0.04]">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+              <div key={f.label} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-ink/[0.08]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink/[0.04] text-ink/60">
                   <f.icon size={17} />
                 </span>
                 <span className="text-sm font-semibold">{f.label}</span>
@@ -81,14 +81,14 @@ export default async function AboutPage() {
       {/* Values */}
       <section className="container-x">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="pill bg-brand-soft text-brand">What we stand for</span>
+          <span className="text-sm font-medium text-brand">What we stand for</span>
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl">Our values</h2>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v) => (
-            <div key={v.title} className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-ink/[0.04] transition hover:-translate-y-1 hover:shadow-lift">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-[#c2415a] text-white shadow-lift">
-                <v.icon size={22} />
+            <div key={v.title} className="rounded-2xl bg-white p-6 ring-1 ring-ink/[0.08] transition-shadow hover:shadow-card">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink/[0.04] text-ink/70">
+                <v.icon size={18} />
               </span>
               <h3 className="mt-5 font-display text-lg font-semibold">{v.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/60">{v.text}</p>
@@ -116,7 +116,7 @@ export default async function AboutPage() {
       <section className="container-x">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="pill bg-brand-soft text-brand">Departments</span>
+            <span className="text-sm font-medium text-brand">Departments</span>
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl">What we cover</h2>
           </div>
           <Link href="/#stories" className="btn btn-ghost">
@@ -128,13 +128,10 @@ export default async function AboutPage() {
             <li key={d.id}>
               <Link
                 href={`/section/${d.slug}`}
-                className="group flex h-full gap-4 rounded-3xl bg-white p-5 shadow-card ring-1 ring-ink/[0.04] transition hover:-translate-y-1 hover:shadow-lift"
+                className="group flex h-full gap-4 rounded-2xl bg-white p-5 ring-1 ring-ink/[0.08] transition-shadow hover:shadow-card"
               >
-                <span
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white"
-                  style={{ background: d.color }}
-                >
-                  <DeptIcon slug={d.slug} size={21} />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink/[0.04] text-ink/60">
+                  <DeptIcon slug={d.slug} size={18} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2 font-display font-semibold">
@@ -152,7 +149,7 @@ export default async function AboutPage() {
       {/* CTA */}
       <section className="container-x">
         <div className="grid gap-4 md:grid-cols-2">
-          <Link href="/contact" className="group flex items-center gap-5 rounded-3xl bg-ink p-7 text-white transition hover:bg-ink/90">
+          <Link href="/contact" className="group flex items-center gap-5 rounded-2xl bg-ink p-7 text-white transition hover:bg-ink/90">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10">
               <HeartHandshake size={24} />
             </span>
@@ -162,7 +159,7 @@ export default async function AboutPage() {
             </span>
             <ArrowRight className="transition group-hover:translate-x-1" />
           </Link>
-          <Link href="/newsletter" className="group flex items-center gap-5 rounded-3xl bg-brand p-7 text-white transition hover:bg-brand-dark">
+          <Link href="/newsletter" className="group flex items-center gap-5 rounded-2xl bg-brand p-7 text-white transition hover:bg-brand-dark">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15">
               <Mail size={24} />
             </span>

@@ -42,7 +42,7 @@ body {
     @apply w-full rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20;
   }
   .label {
-    @apply mb-1 block text-xs font-bold uppercase tracking-wider text-ink/55;
+    @apply mb-1 block text-sm font-medium text-ink/60;
   }
   .pill {
     @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
@@ -91,6 +91,13 @@ body {
   0%   { background-color: rgba(138, 28, 44, 0.12); }
   100% { background-color: transparent; }
 }
+/* Every image inside an article gets soft rounded corners */
+#post-body img,
+#post-body iframe,
+#post-body video {
+  border-radius: 1rem;
+}
+
 .resume-flash {
   animation: resume-flash 2.2s ease-out;
   border-radius: 12px;

@@ -47,13 +47,13 @@ export function NewsletterSignup({
   if (state === "done") {
     const names = departments.filter((d) => picked.includes(d.id)).map((d) => d.name);
     return (
-      <div className={`flex items-start gap-3 rounded-2xl p-5 ${dark ? "bg-white/10 text-white" : "bg-emerald-50 text-emerald-900"}`}>
-        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+      <div className={`flex items-start gap-3 rounded-2xl p-5 ${dark ? "bg-white/10 text-white" : "bg-[#f1f5f2] text-[#21372a]"}`}>
+        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2f5a3e] text-white">
           <Check size={16} />
         </span>
         <div>
           <p className="font-display font-semibold">You&apos;re subscribed!</p>
-          <p className={`mt-1 text-sm ${dark ? "text-white/70" : "text-emerald-800/80"}`}>
+          <p className={`mt-1 text-sm ${dark ? "text-white/70" : "text-[#21372a]/75"}`}>
             We&apos;ll email {email} when we publish new stories
             {names.length ? ` in ${names.join(", ")}` : ""}.
           </p>
@@ -95,12 +95,13 @@ export function NewsletterSignup({
                   onClick={() => toggle(d.id)}
                   className={`pill border transition ${
                     on
-                      ? "border-transparent text-white"
+                      ? dark
+                        ? "border-white bg-white text-ink"
+                        : "border-ink bg-ink text-white"
                       : dark
                         ? "border-white/20 text-white/80 hover:border-white/50"
                         : "border-ink/15 bg-white text-ink/70 hover:border-ink/40"
                   }`}
-                  style={on ? { background: d.color } : undefined}
                 >
                   {on && <Check size={12} />}
                   {d.name}

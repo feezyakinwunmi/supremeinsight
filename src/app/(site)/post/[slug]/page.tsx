@@ -52,15 +52,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     .filter((b): b is Extract<Block, { type: "heading" }> => b.type === "heading" && Boolean(b.text.trim()))
     .map((b) => ({ id: b.id, text: b.text, level: b.level }));
 
-  const accent = department?.color ?? "#8a1c2c";
+  const accent = "#8a1c2c";
 
   const authorBox = (
-    <div className="flex gap-5 rounded-3xl bg-white p-6 shadow-card ring-1 ring-ink/[0.04]">
-      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand font-display text-xl font-semibold text-white">
+    <div className="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-ink/[0.08]">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] font-display text-xl font-semibold text-ink/70">
         {author?.full_name ? author.full_name.trim().charAt(0).toUpperCase() : <PenLine size={22} />}
       </span>
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-ink/45">Written by</p>
+        <p className="text-sm text-ink/50">Written by</p>
         <p className="mt-1 font-display text-lg font-semibold">{author?.full_name ?? "The SupremeInsight team"}</p>
         <p className="mt-2 text-[0.95rem] leading-relaxed text-ink/65">
           {author?.bio ?? "Independent reporting and insight for the Christian marketplace."}
@@ -74,9 +74,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <TableOfContents items={headings} />
 
       {related.length > 0 && (
-        <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-ink/[0.04]">
+        <div className="rounded-2xl bg-white p-5 ring-1 ring-ink/[0.08]">
           <h3 className="mb-2 flex items-center gap-2 font-display text-[0.95rem] font-semibold">
-            <Layers size={16} className="text-brand" /> Related articles
+            <Layers size={16} className="text-ink/40" /> Related articles
           </h3>
           <div className="-mx-2 space-y-1">
             {related.map((p) => (
@@ -96,8 +96,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
       <ShareButtons title={post.title} />
 
-      <div className="relative overflow-hidden rounded-3xl bg-ink p-5">
-        <span className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand/60 blur-3xl" />
+      <div className="relative overflow-hidden rounded-2xl bg-ink p-5">
         <div className="relative">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white">
             <Mail size={18} />
@@ -127,7 +126,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           title: post.title,
           cover: post.cover_image,
           department: department?.name ?? null,
-          color: department?.color ?? null,
+          color: null,
         }}
       />
       <PostView post={post} department={department} authorName={author?.full_name ?? null} aside={sidebar} footer={authorBox} />
@@ -135,7 +134,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       {more.length > 0 && (
         <section className="container-x pb-6">
           <h2 className="mb-8 flex items-center gap-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink/[0.04] text-ink/60">
               <Newspaper size={19} />
             </span>
             More from SupremeInsight

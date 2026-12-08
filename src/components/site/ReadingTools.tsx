@@ -114,7 +114,7 @@ export function ResumeReading({ post }: { post: PostInfo }) {
               cy="18"
               r="15.5"
               fill="none"
-              stroke={post.color ?? "#f3b7c0"}
+              stroke="rgba(255,255,255,0.85)"
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={`${(saved.percent / 100) * 97.4} 97.4`}
@@ -161,9 +161,9 @@ export function TableOfContents({ items }: { items: { id: string; text: string; 
 
   if (items.length < 2) return null;
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-ink/[0.04]">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink/[0.08]">
       <h3 className="mb-3 flex items-center gap-2 font-display text-[0.95rem] font-semibold">
-        <ListOrdered size={16} className="text-brand" /> On this page
+        <ListOrdered size={16} className="text-ink/40" /> On this page
       </h3>
       <ul className="space-y-0.5 border-l-2 border-ink/[0.06]">
         {items.map((i) => (
@@ -208,9 +208,9 @@ export function ShareButtons({ title }: { title: string }) {
   }
 
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-ink/[0.04]">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink/[0.08]">
       <h3 className="mb-3 flex items-center gap-2 font-display text-[0.95rem] font-semibold">
-        <Share2 size={16} className="text-brand" /> Share this story
+        <Share2 size={16} className="text-ink/40" /> Share this story
       </h3>
       <div className="flex flex-wrap gap-2">
         {links.map((l) => (

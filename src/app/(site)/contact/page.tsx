@@ -25,8 +25,8 @@ export default function ContactPage() {
           <img src="/images/team.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30" />
           <div className="relative max-w-2xl px-6 py-14 md:px-12 md:py-20">
-            <span className="pill bg-white/10 text-white/85 backdrop-blur">Contact us</span>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl">
+            <span className="text-sm font-medium text-white/60">Contact us</span>
+            <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
               We&apos;d love to hear from you
             </h1>
             <p className="mt-4 text-lg text-white/70">Story ideas, partnerships, press or feedback: send us a message and our team will get back to you.</p>
@@ -36,7 +36,7 @@ export default function ContactPage() {
 
       {/* Form + info */}
       <section className="container-x grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-        <div className="rounded-[2rem] bg-white p-6 shadow-card ring-1 ring-ink/[0.04] md:p-10">
+        <div className="rounded-[2rem] bg-white p-6 ring-1 ring-ink/[0.08] md:p-10">
           <h2 className="font-display text-2xl font-semibold tracking-tight">Send us a message</h2>
           <p className="mb-8 mt-1 text-ink/55">All fields are required.</p>
           <ContactForm />
@@ -44,9 +44,9 @@ export default function ContactPage() {
 
         <div className="space-y-4">
           {reasons.map((r) => (
-            <div key={r.title} className="flex gap-4 rounded-3xl bg-white p-5 shadow-card ring-1 ring-ink/[0.04]">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-[#c2415a] text-white">
-                <r.icon size={21} />
+            <div key={r.title} className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-ink/[0.08]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink/[0.04] text-ink/70">
+                <r.icon size={18} />
               </span>
               <div>
                 <h3 className="font-display font-semibold">{r.title}</h3>
@@ -54,7 +54,7 @@ export default function ContactPage() {
               </div>
             </div>
           ))}
-          <div className="flex items-center gap-4 rounded-3xl bg-ink p-5 text-white">
+          <div className="flex items-center gap-4 rounded-2xl bg-ink p-5 text-white">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10">
               <Clock size={21} />
             </span>

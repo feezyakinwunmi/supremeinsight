@@ -36,7 +36,7 @@ function linkWith(f: Filters, change: Partial<Filters>) {
 
 function Card({ title, icon, children, className = "" }: { title: string; icon?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-3xl bg-white p-5 shadow-card ring-1 ring-ink/[0.04] ${className}`}>
+    <div className={`rounded-2xl bg-white p-5 ring-1 ring-ink/[0.08] ${className}`}>
       <h3 className="mb-4 flex items-center gap-2 font-display text-[0.95rem] font-semibold">
         {icon}
         {title}
@@ -73,16 +73,14 @@ function SearchBox({ f, big = false }: { f: Filters; big?: boolean }) {
 
 function TopicFilter({ f, departments }: { f: Filters; departments: Department[] }) {
   const item = (active: boolean) =>
-    `flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition ${
+    `flex h-9 items-center gap-3 rounded-lg px-3 text-sm transition-colors ${
       active ? "bg-ink text-white" : "text-ink/70 hover:bg-ink/[0.04] hover:text-ink"
     }`;
   return (
     <ul className="space-y-0.5">
       <li>
         <Link href={linkWith(f, { topic: "" })} className={item(!f.topic)}>
-          <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${!f.topic ? "bg-white/15" : "bg-brand-soft text-brand"}`}>
-            <LayoutGrid size={14} />
-          </span>
+          <LayoutGrid size={16} className={`shrink-0 ${!f.topic ? "text-white/70" : "text-ink/40"}`} />
           <span className="flex-1 font-medium">All topics</span>
           {!f.topic && <Check size={15} />}
         </Link>
@@ -92,12 +90,7 @@ function TopicFilter({ f, departments }: { f: Filters; departments: Department[]
         return (
           <li key={d.id}>
             <Link href={linkWith(f, { topic: on ? "" : d.slug })} className={item(on)}>
-              <span
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-                style={on ? { background: "rgba(255,255,255,0.15)" } : { background: `${d.color}17`, color: d.color }}
-              >
-                <DeptIcon slug={d.slug} size={14} />
-              </span>
+              <DeptIcon slug={d.slug} size={16} className={`shrink-0 ${on ? "text-white/70" : "text-ink/40"}`} />
               <span className="flex-1 font-medium">{d.name}</span>
               {on && <Check size={15} />}
             </Link>
@@ -247,8 +240,7 @@ export default async function HomePage({
                   <Link
                     key={d.id}
                     href={linkWith(f, { topic: f.topic === d.slug ? "" : d.slug })}
-                    className={`pill shrink-0 border py-1.5 ${f.topic === d.slug ? "border-transparent text-white" : "border-ink/10 bg-white text-ink/70"}`}
-                    style={f.topic === d.slug ? { background: d.color } : undefined}
+                    className={`pill shrink-0 border py-1.5 ${f.topic === d.slug ? "border-ink bg-ink text-white" : "border-ink/10 bg-white text-ink/70"}`}
                   >
                     {d.name}
                   </Link>
@@ -291,20 +283,20 @@ export default async function HomePage({
 
           {/* Sidebar */}
           <aside className="space-y-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:pb-4 lg:[scrollbar-width:thin]">
-            <Card title="Search" icon={<Search size={16} className="text-brand" />} className="hidden lg:block">
+            <Card title="Search" icon={<Search size={16} className="text-ink/40" />} className="hidden lg:block">
               <SearchBox f={f} />
             </Card>
 
-            <Card title="Topics" icon={<SlidersHorizontal size={16} className="text-brand" />} className="hidden lg:block">
+            <Card title="Topics" icon={<SlidersHorizontal size={16} className="text-ink/40" />} className="hidden lg:block">
               <TopicFilter f={f} departments={departments} />
             </Card>
 
-            <Card title="Sort by" icon={<ArrowDownWideNarrow size={16} className="text-brand" />} className="hidden lg:block">
+            <Card title="Sort by" icon={<ArrowDownWideNarrow size={16} className="text-ink/40" />} className="hidden lg:block">
               <SortOptions f={f} />
             </Card>
 
             {sidebarPicks.length > 0 && (
-              <Card title={featuredList.length ? "Featured articles" : "Popular right now"} icon={<Sparkles size={16} className="text-brand" />}>
+              <Card title={featuredList.length ? "Featured articles" : "Popular right now"} icon={<Sparkles size={16} className="text-ink/40" />}>
                 <div className="-mx-2 space-y-1">
                   {sidebarPicks.map((p) => (
                     <PostCard key={p.id} post={p} variant="mini" />
@@ -313,8 +305,7 @@ export default async function HomePage({
               </Card>
             )}
 
-            <div className="relative overflow-hidden rounded-3xl bg-ink p-5">
-              <span className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand/60 blur-3xl" />
+            <div className="relative overflow-hidden rounded-2xl bg-ink p-5">
               <div className="relative">
                 <h3 className="font-display text-lg font-semibold text-white">Get new stories by email</h3>
                 <p className="mb-4 mt-1 text-sm text-white/60">

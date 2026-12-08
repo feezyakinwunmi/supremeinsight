@@ -34,7 +34,7 @@ export const TEMPLATES: Record<TemplateKey, TemplateStyle> = {
     callout: "rounded-xl p-6",
     card: "rounded-xl border border-ink/10 bg-white p-5",
     stat: "text-center",
-    statValue: "font-display text-4xl md:text-5xl font-bold text-[color:var(--accent)]",
+    statValue: "font-display text-4xl md:text-5xl font-semibold tabular-nums text-ink",
     caption: "text-sm text-ink/55 mt-2 text-center",
     header: "centered",
   },

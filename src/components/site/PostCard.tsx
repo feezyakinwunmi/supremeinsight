@@ -4,7 +4,6 @@ import { formatDate } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 
 function Cover({ post, className }: { post: PostCardData; className: string }) {
-  const color = post.department?.color ?? "#8a1c2c";
   if (post.cover_image) {
     return (
       <div className={`${className} overflow-hidden bg-ink/5`}>
@@ -13,19 +12,15 @@ function Cover({ post, className }: { post: PostCardData; className: string }) {
           src={post.cover_image}
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
       </div>
     );
   }
-  // No image: a soft gradient tile in the department colour
+  // No image: a quiet neutral tile with the section name
   return (
-    <div
-      className={`${className} relative overflow-hidden`}
-      style={{ background: `radial-gradient(120% 120% at 0% 0%, ${color}, #111114 75%)` }}
-    >
-      <span className="absolute -bottom-6 -right-6 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
-      <span className="absolute left-4 top-4 font-display text-xs font-semibold uppercase tracking-wider text-white/70">
+    <div className={`${className} relative overflow-hidden bg-[#ecebe7]`}>
+      <span className="absolute left-4 top-4 text-xs font-medium text-ink/50">
         {post.department?.name ?? "SupremeInsight"}
       </span>
     </div>
@@ -35,12 +30,10 @@ function Cover({ post, className }: { post: PostCardData; className: string }) {
 export function Tag({ post, onDark = false }: { post: PostCardData; onDark?: boolean }) {
   if (!post.department) return null;
   if (onDark) {
-    return <span className="pill bg-white/15 text-white backdrop-blur">{post.department.name}</span>;
+    return <span className="text-xs font-medium text-white/80">{post.department.name}</span>;
   }
   return (
-    <span className="pill" style={{ background: `${post.department.color}14`, color: post.department.color }}>
-      {post.department.name}
-    </span>
+    <span className="text-xs font-medium text-brand">{post.department.name}</span>
   );
 }
 
@@ -79,7 +72,7 @@ export function PostCard({
   // Big image card with the title on top of the photo
   if (variant === "hero") {
     return (
-      <Link href={href} className="group relative block h-full min-h-[26rem] overflow-hidden rounded-3xl bg-ink shadow-lift md:min-h-[34rem]">
+      <Link href={href} className="group relative block h-full min-h-[26rem] overflow-hidden rounded-2xl bg-ink md:min-h-[34rem]">
         <Cover post={post} className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 space-y-4 p-6 md:p-10">
@@ -104,7 +97,7 @@ export function PostCard({
         <Cover post={post} className="h-20 w-20 shrink-0 rounded-xl sm:h-24 sm:w-24" />
         <div className="min-w-0 flex-1 space-y-1.5">
           {post.department && (
-            <span className="text-xs font-semibold" style={{ color: post.department.color }}>
+            <span className="text-xs font-medium text-ink/50">
               {post.department.name}
             </span>
           )}
@@ -122,7 +115,7 @@ export function PostCard({
     return (
       <Link
         href={href}
-        className="group grid overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-ink/[0.04] transition hover:-translate-y-1 hover:shadow-lift md:grid-cols-2"
+        className="group grid overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[0.08] transition-shadow hover:shadow-card md:grid-cols-2"
       >
         <Cover post={post} className="aspect-[16/10] w-full md:aspect-auto md:min-h-[20rem]" />
         <div className="flex flex-col justify-center gap-4 p-6 md:p-10">
@@ -140,7 +133,7 @@ export function PostCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-ink/[0.04] transition duration-300 hover:-translate-y-1 hover:shadow-lift"
+      className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[0.08] transition-shadow hover:shadow-card"
     >
       <Cover post={post} className="aspect-[16/10] w-full" />
       <div className="flex flex-1 flex-col gap-3 p-5 md:p-6">
