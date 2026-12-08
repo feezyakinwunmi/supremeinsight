@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { requireStaff, isStaffRole } from "@/lib/admin";
 import { Logo } from "@/components/site/Header";
 import { SignOutButton } from "@/components/admin/SignOutButton";
-import { BarChart3, FilePlus2, FileText, Inbox, LayoutDashboard, Mail, Users, Clock } from "lucide-react";
+import { BarChart3, FilePlus2, FileText, Inbox, LayoutDashboard, Mail, PenLine, Users, Clock } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Staff", robots: { index: false, follow: false } };
@@ -35,6 +35,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     { href: adminHref("/analytics"), label: "Analytics", icon: BarChart3 },
     { href: adminHref("/subscribers"), label: "Subscribers", icon: Mail },
     { href: adminHref("/messages"), label: "Messages", icon: Inbox },
+    { href: adminHref("/pitches"), label: "Pitches", icon: PenLine },
     ...(profile.role === "admin" ? [{ href: adminHref("/team"), label: "Team", icon: Users }] : []),
   ];
 

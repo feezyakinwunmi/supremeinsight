@@ -174,7 +174,7 @@ export default async function OpinionPage({ searchParams }: { searchParams: Prom
                 <p className="mt-1 text-sm leading-relaxed text-ink/60">
                   We publish commentary from leaders, pastors, founders and professionals. Send us your pitch.
                 </p>
-                <Link href="/contact" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-brand">
+                <Link href="/write-for-us" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-brand">
                   Pitch an opinion piece <ArrowRight size={15} />
                 </Link>
               </div>

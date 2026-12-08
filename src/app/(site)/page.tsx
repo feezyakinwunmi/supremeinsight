@@ -322,6 +322,31 @@ export default async function HomePage({
           </aside>
         </div>
       </section>
+
+      {/* Write for us */}
+      <section className="container-x pt-6">
+        <div className="grid overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[0.08] md:grid-cols-[1fr_1.1fr]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/team.jpg" alt="" loading="lazy" className="h-56 w-full object-cover md:h-full" />
+          <div className="flex flex-col justify-center p-6 md:p-12">
+            <p className="text-sm font-medium text-brand">Write for us</p>
+            <h2 className="mt-3 font-display text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
+              Your experience could help someone lead better
+            </h2>
+            <p className="mt-3 text-ink/60">
+              We publish opinion, analysis and insight from people working where faith meets the marketplace. Send us a short pitch.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/write-for-us" className="btn btn-dark px-6">
+                Pitch a story
+              </Link>
+              <Link href="/opinion" className="btn btn-ghost px-6">
+                Read Opinion &amp; Analysis
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

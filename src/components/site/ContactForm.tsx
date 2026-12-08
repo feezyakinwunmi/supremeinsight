@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 
@@ -80,6 +81,17 @@ export function ContactForm() {
           className={`${input} resize-y`}
         />
       </label>
+      <p className="text-xs leading-relaxed text-ink/50">
+        Pitching an article? Use our{" "}
+        <Link href="/write-for-us" className="font-medium text-ink underline decoration-ink/25 underline-offset-4">
+          Write for us
+        </Link>{" "}
+        form. We handle your details as described in our{" "}
+        <Link href="/privacy" className="font-medium text-ink underline decoration-ink/25 underline-offset-4">
+          Privacy Policy
+        </Link>
+        .
+      </p>
       {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
       <button type="submit" disabled={state === "busy"} className="btn btn-primary w-full rounded-xl py-3.5 sm:w-auto sm:px-8">
         {state === "busy" ? <Loader2 size={17} className="animate-spin" /> : <Send size={17} />}

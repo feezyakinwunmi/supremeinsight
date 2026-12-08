@@ -91,6 +91,14 @@ body {
   0%   { background-color: rgba(138, 28, 44, 0.12); }
   100% { background-color: transparent; }
 }
+/* Body text on the Privacy and Terms pages */
+.legal-body ul { list-style: disc; padding-left: 1.25rem; }
+.legal-body li { margin-top: 0.5rem; padding-left: 0.25rem; }
+.legal-body li::marker { color: rgba(17, 17, 20, 0.3); }
+.legal-body strong { font-weight: 600; color: #111114; }
+.legal-body a { color: #111114; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(17, 17, 20, 0.25); text-underline-offset: 4px; }
+.legal-body a:hover { text-decoration-color: #111114; }
+
 /* Every image inside an article gets soft rounded corners */
 #post-body img,
 #post-body iframe,

@@ -220,6 +220,7 @@ export function MainNav({ topics }: { topics: Topic[] }) {
                   {[
                     { href: "/", label: "Home" },
                     ...LINKS,
+                    { href: "/write-for-us", label: "Write for us" },
                     { href: "/contact", label: "Contact" },
                   ].map((l) => (
                     <li key={l.href}>
