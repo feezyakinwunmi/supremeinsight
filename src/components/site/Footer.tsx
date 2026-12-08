@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { topicHref } from "@/lib/topics";
 import type { Department } from "@/lib/types";
 import { Logo } from "./Header";
 
@@ -22,7 +23,7 @@ export function Footer({ departments }: { departments: Department[] }) {
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               {departments.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/section/${d.slug}`} className="transition hover:text-white">
+                  <Link href={topicHref(d.slug)} className="transition hover:text-white">
                     {d.name}
                   </Link>
                 </li>
@@ -36,6 +37,11 @@ export function Footer({ departments }: { departments: Department[] }) {
               <li>
                 <Link href="/about" className="transition hover:text-white">
                   About us
+                </Link>
+              </li>
+              <li>
+                <Link href="/opinion" className="transition hover:text-white">
+                  Opinion &amp; Analysis
                 </Link>
               </li>
               <li>

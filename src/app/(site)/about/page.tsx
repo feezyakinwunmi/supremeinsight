@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { topicHref } from "@/lib/topics";
 import Link from "next/link";
 import { getDepartments } from "@/lib/queries";
 import { DeptIcon } from "@/lib/departmentIcons";
@@ -127,7 +128,7 @@ export default async function AboutPage() {
           {departments.map((d) => (
             <li key={d.id}>
               <Link
-                href={`/section/${d.slug}`}
+                href={topicHref(d.slug)}
                 className="group flex h-full gap-4 rounded-2xl bg-white p-5 ring-1 ring-ink/[0.08] transition-shadow hover:shadow-card"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink/[0.04] text-ink/60">

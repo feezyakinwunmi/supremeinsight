@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { OPINION_SLUG } from "@/lib/topics";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDepartments, getLatestPosts } from "@/lib/queries";
@@ -31,6 +32,8 @@ export default async function SectionPage({
 }) {
   const { slug } = await params;
   const { page } = await searchParams;
+  // Opinion & Analysis has its own editorial page
+  if (slug === OPINION_SLUG) redirect(page ? `/opinion?page=${page}` : "/opinion");
   const { dept, departments } = await findDepartment(slug);
   if (!dept) notFound();
 

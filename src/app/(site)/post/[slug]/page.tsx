@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { topicHref } from "@/lib/topics";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDepartments, getLatestPosts, getPostBySlug, getRelatedPosts } from "@/lib/queries";
@@ -85,7 +86,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </div>
           {department && (
             <Link
-              href={`/section/${department.slug}`}
+              href={topicHref(department.slug)}
               className="mt-3 flex items-center justify-center gap-1.5 rounded-xl border border-ink/10 py-2.5 text-sm font-semibold transition hover:border-ink/30"
             >
               More in {department.name} <ArrowRight size={15} />
