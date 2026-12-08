@@ -11,9 +11,10 @@ import { topicHref } from "@/lib/topics";
 type Topic = { slug: string; name: string; description: string | null };
 
 const LINKS = [
+  { href: "/about", label: "About" },
   { href: "/opinion", label: "Opinion & Analysis" },
   { href: "/newsletter", label: "Newsletter" },
-  { href: "/about", label: "About" },
+  
 ];
 
 export function MainNav({ topics }: { topics: Topic[] }) {
