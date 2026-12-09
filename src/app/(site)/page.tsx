@@ -6,7 +6,21 @@ import { ContinueReading } from "@/components/site/ContinueReading";
 import { PostCard } from "@/components/site/PostCard";
 import { NewsletterSignup } from "@/components/site/NewsletterSignup";
 import { Faq } from "@/components/site/Faq";
-import { ArrowDownAZ, ArrowDownWideNarrow, Check, LayoutGrid, Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import {
+  ArrowDownAZ,
+  ArrowDownWideNarrow,
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  LayoutGrid,
+  MessagesSquare,
+  PenLine,
+  Search,
+  Send,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { DeptIcon } from "@/lib/departmentIcons";
 import type { Department } from "@/lib/types";
 
@@ -325,25 +339,52 @@ export default async function HomePage({
       </section>
 
       {/* Write for us */}
-      <section className="container-x pt-6">
-        <div className="grid overflow-hidden rounded-2xl bg-white ring-1 ring-ink/[0.08] md:grid-cols-[1fr_1.1fr]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/team.jpg" alt="" loading="lazy" className="h-56 w-full object-cover md:h-full" />
-          <div className="flex flex-col justify-center p-6 md:p-12">
-            <p className="text-sm font-medium text-brand">Write for us</p>
-            <h2 className="mt-3 font-display text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
+      <section className="mt-6 bg-ink py-16 text-white md:py-24">
+        <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white/80">
+              <PenLine size={15} /> Write for us
+            </span>
+            <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
               Your experience could help someone lead better
             </h2>
-            <p className="mt-3 text-ink/60">
+            <p className="mt-5 max-w-xl text-lg text-white/65">
               We publish opinion, analysis and insight from people working where faith meets the marketplace. Send us a short pitch.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/write-for-us" className="btn btn-dark px-6">
-                Pitch a story
+            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+              {[
+                { icon: Send, label: "Pitch in 5 minutes" },
+                { icon: MessagesSquare, label: "Reply in 10 days" },
+                { icon: BadgeCheck, label: "Published under your name" },
+              ].map((i) => (
+                <li key={i.label} className="flex items-center gap-3 rounded-2xl bg-white/[0.06] p-3.5 ring-1 ring-white/10">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white/80">
+                    <i.icon size={17} />
+                  </span>
+                  <span className="text-sm font-semibold leading-snug">{i.label}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/write-for-us" className="btn bg-white px-6 text-ink hover:bg-white/90">
+                Pitch a story <ArrowRight size={16} />
               </Link>
-              <Link href="/opinion" className="btn btn-ghost px-6">
+              <Link href="/opinion" className="btn border border-white/20 px-6 text-white hover:bg-white/10">
                 Read Opinion &amp; Analysis
               </Link>
+            </div>
+          </div>
+          <div className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/team.jpg" alt="A team working together" loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover" />
+            <div className="absolute -bottom-5 left-5 right-5 flex items-center gap-4 rounded-2xl bg-white p-4 text-ink shadow-lift sm:left-auto sm:right-6 sm:w-72">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
+                <PenLine size={19} />
+              </span>
+              <span>
+                <span className="block font-display font-semibold">No draft needed</span>
+                <span className="text-sm text-ink/60">A short summary is enough.</span>
+              </span>
             </div>
           </div>
         </div>
