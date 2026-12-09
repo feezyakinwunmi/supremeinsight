@@ -5,6 +5,7 @@ import { TopicMarquee } from "@/components/site/TopicMarquee";
 import { ContinueReading } from "@/components/site/ContinueReading";
 import { PostCard } from "@/components/site/PostCard";
 import { NewsletterSignup } from "@/components/site/NewsletterSignup";
+import { Faq } from "@/components/site/Faq";
 import { ArrowDownAZ, ArrowDownWideNarrow, Check, LayoutGrid, Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { DeptIcon } from "@/lib/departmentIcons";
 import type { Department } from "@/lib/types";
@@ -347,6 +348,8 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      <Faq />
     </>
   );
 }

@@ -1,9 +1,21 @@
 import type { Metadata } from "next";
-import { topicHref } from "@/lib/topics";
 import Link from "next/link";
 import { getDepartments } from "@/lib/queries";
-import { DeptIcon } from "@/lib/departmentIcons";
-import { ArrowRight, ArrowUpRight, BadgeCheck, Compass, HeartHandshake, Lightbulb, Mail, Newspaper, Scale } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  Compass,
+  FileSearch,
+  HeartHandshake,
+  Lightbulb,
+  Mail,
+  Mic,
+  Newspaper,
+  PenLine,
+  Scale,
+  ShieldCheck,
+} from "lucide-react";
 
 export const metadata: Metadata = { title: "About" };
 export const revalidate = 3600;
@@ -20,6 +32,13 @@ const formats = [
   { icon: HeartHandshake, label: "Interviews" },
   { icon: Lightbulb, label: "Industry insights" },
   { icon: Compass, label: "Opinion & thought leadership" },
+];
+
+const process = [
+  { icon: Mic, title: "Listen and report", text: "We talk to the people doing the work, in churches, companies, classrooms and studios." },
+  { icon: FileSearch, title: "Check the facts", text: "Claims, quotes and figures are verified before a story moves forward." },
+  { icon: PenLine, title: "Edit with care", text: "Editors shape each piece for clarity and fairness, and keep the writer's voice." },
+  { icon: Newspaper, title: "Publish and follow up", text: "Stories go live free to read, and we update them openly when things change." },
 ];
 
 export default async function AboutPage() {
@@ -113,38 +132,47 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Departments */}
-      <section className="container-x">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="text-sm font-medium text-brand">Departments</span>
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl">What we cover</h2>
-          </div>
-          <Link href="/#stories" className="btn btn-ghost">
-            Browse all stories <ArrowRight size={16} />
-          </Link>
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {departments.map((d) => (
-            <li key={d.id}>
-              <Link
-                href={topicHref(d.slug)}
-                className="group flex h-full gap-4 rounded-2xl bg-white p-5 ring-1 ring-ink/[0.08] transition-shadow hover:shadow-card"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink/[0.04] text-ink/60">
-                  <DeptIcon slug={d.slug} size={18} />
+      {/* How we work */}
+      <section className="container-x grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <span className="text-sm font-medium text-brand">How we work</span>
+          <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl">From first lead to published story</h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink/65">
+            Every piece goes through the same careful process, so what you read is accurate, fair and worth your time.
+          </p>
+          <ol className="mt-8 space-y-4">
+            {process.map((s, i) => (
+              <li key={s.title} className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-ink/[0.08]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
+                  <s.icon size={19} />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center justify-between gap-2 font-display font-semibold">
-                    {d.name}
-                    <ArrowUpRight size={17} className="shrink-0 text-ink/30 transition group-hover:text-ink" />
+                <span>
+                  <span className="flex items-center gap-2 font-display font-semibold">
+                    <span className="text-sm tabular-nums text-ink/35">0{i + 1}</span>
+                    {s.title}
                   </span>
-                  {d.description && <span className="mt-1 block text-sm leading-relaxed text-ink/60">{d.description}</span>}
+                  <span className="mt-1 block text-sm leading-relaxed text-ink/60">{s.text}</span>
                 </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="relative">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/hero.jpg" alt="" loading="lazy" className="aspect-[4/5] w-full rounded-[2rem] object-cover" />
+          <div className="absolute inset-x-5 bottom-5 flex items-center gap-4 rounded-2xl bg-white/95 p-4 shadow-lift backdrop-blur">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
+              <ShieldCheck size={20} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display font-semibold">Spot an error?</span>
+              <span className="text-sm text-ink/60">We correct mistakes openly and quickly.</span>
+            </span>
+            <Link href="/contact" className="shrink-0 text-ink/40 transition hover:text-ink" aria-label="Report a correction">
+              <ArrowUpRight size={20} />
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* CTA */}
